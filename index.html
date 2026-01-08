@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<title>IGO Store - ML Top Up</title>
+<style>
+body{margin:0;font-family:Segoe UI;background:#0f0f14;color:#fff}
+header{background:#1b002b;padding:20px;text-align:center}
+header h1{color:#c084fc}
+.container{max-width:900px;margin:auto;padding:30px}
+.card{background:#160026;border-radius:16px;padding:24px;box-shadow:0 0 30px rgba(168,85,247,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+input,select,button{width:100%;padding:12px;border-radius:10px;border:none;margin-top:8px}
+button{background:linear-gradient(135deg,#a855f7,#ec4899);color:white;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+footer{text-align:center;padding:20px;color:#aaa}
+.logo{width:70px;height:70px;border-radius:50%;object-fit:cover;border:2px solid #a855f7;box-shadow:0 0 15px rgba(168,85,247,.7);} 
+</style>
+</head>
+<body>
+<header>
+<img src="ChatGPT Image 8 Jan 2026, 09.02.11.png" alt="IGO Store Logo" class="logo">>
+<h1>IGO Store</h1>
+<p>Official Mobile Legends Top Up</p>
+</header>
+
+<div class='container'>
+<div class='card'>
+<h2>Top Up Mobile Legends</h2>
+<div class='grid'>
+<div>
+<label>ID & Server</label>
+<input id='userid' placeholder='123456(1234)'>
+<label>Metode Pembayaran</label>
+<select id='pay'>
+<option>DANA</option><option>OVO</option><option>GoPay</option><option>ShopeePay</option><option>QRIS</option>
+</select>
+</div>
+<div>
+<label>Pilih Diamond</label>
+<select id='diamond' onchange='updateTotal()'>
+<option value='2000'>5 DM - Rp 2.000</option>
+<option value='4000'>12 DM - Rp 4.000</option>
+<option value='7000'>19 DM - Rp 7.000</option>
+<option value='9000'>28 DM - Rp 9.000</option>
+<option value='13000'>44 DM - Rp 13.000</option>
+<option value='16000'>56 DM - Rp 16.000</option>
+<option value='17000'>59 DM - Rp 17.000</option>
+<option value='23000'>86 DM - Rp 23.000</option>
+<option value='30000'>112 DM - Rp 30.000</option>
+<option value='46000'>172 DM - Rp 46.000</option>
+<option value='48000'>185 DM - Rp 48.000</option>
+<option value='75000'>257 DM - Rp 75.000</option>
+<option value='95000'>344 DM - Rp 95.000</option>
+<option value='152000'>514 DM - Rp 152.000</option>
+<option value='50000'>Twilight+Star - Rp 50.000</option>
+</select>
+<h3>Total: Rp <span id='total'>2000</span></h3>
+<button onclick='orderNow()'>Order via WhatsApp</button>
+</div>
+</div>
+</div>
+</div>
+<footer>
+IG: <a href='https://www.instagram.com/igostoregaming' target='_blank' style='color:#c084fc'>@igostoregaming</a>
+</footer>
+<script>
+function updateTotal(){total.innerText=diamond.value}
+function orderNow(){
+const msg=`Halo IGO Store,%0AID: ${userid.value}%0ADiamond: ${diamond.options[diamond.selectedIndex].text}%0APayment: ${pay.value}%0ATotal: Rp ${diamond.value}`;
+window.open(`https://wa.me/62895622909386?text=${msg}`,'_blank');}
+</script>
+</body>
+</html>
